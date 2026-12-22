@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexo Marketing Suite — De una idea a una campaña completa con IA gratis</title>
+<meta name="description" content="App local que convierte una idea en una campaña completa de marketing: estrategia, guiones, emails, landing, anuncios y más. IA gratuita o plantillas locales. Tus datos siempre en tu PC.">
+<style>
+:root{
+  --azul:#0b1e4b; --azul2:#12306e; --cielo:#2f8bff;
+  --amarillo:#ffc21a; --naranja:#ff8a00;
+  --texto:#eaf1ff; --texto-suave:#b9c8e8;
+  --card:#101f45; --linea:rgba(255,255,255,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+  background:linear-gradient(160deg,#060d24 0%,var(--azul) 55%,#0a1740 100%);
+  color:var(--texto); line-height:1.6; overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+section{padding:70px 6%}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);text-align:center;margin-bottom:12px}
+.sub{text-align:center;color:var(--texto-suave);max-width:720px;margin:0 auto 44px}
+.resaltar{color:var(--amarillo)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:50px;
+  font-weight:700;font-size:1rem;transition:.25s;cursor:pointer;border:none}
+.btn-primario{background:linear-gradient(90deg,var(--amarillo),var(--naranja));color:#1a1200;
+  box-shadow:0 8px 24px rgba(255,170,0,.35)}
+.btn-primario:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(255,170,0,.5)}
+.btn-secundario{background:transparent;color:var(--texto);border:2px solid var(--cielo)}
+.btn-secundario:hover{background:rgba(47,139,255,.15)}
+.btn-whatsapp{background:#25d366;color:#04331a;box-shadow:0 8px 24px rgba(37,211,102,.3)}
+.btn-whatsapp:hover{transform:translateY(-3px)}
+
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 6%;background:rgba(6,13,36,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem}
+.logo .nexo{background:linear-gradient(90deg,var(--cielo),var(--amarillo));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.logo-icon{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--cielo),var(--naranja));font-size:1.1rem}
+.menu{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.menu a{color:var(--texto-suave);transition:.2s}
+.menu a:hover{color:var(--amarillo)}
+.hamburguesa{display:none;font-size:1.6rem;background:none;border:none;color:#fff;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:60px}
+.hero .badge{display:inline-block;background:rgba(255,194,26,.15);border:1px solid var(--amarillo);
+  color:var(--amarillo);padding:6px 16px;border-radius:50px;font-size:.85rem;font-weight:700;margin-bottom:18px}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:18px}
+.hero p{color:var(--texto-suave);font-size:1.1rem;margin-bottom:28px}
+.hero-acciones{display:flex;gap:14px;flex-wrap:wrap}
+.hero-img{border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5);border:1px solid var(--linea)}
+.hero-img img{border-radius:20px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--linea);border-radius:16px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--cielo);box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.card .ico{font-size:1.9rem;margin-bottom:12px}
+.card h3{margin-bottom:8px;font-size:1.1rem}
+.card p{color:var(--texto-suave);font-size:.95rem}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.5);border:1px solid var(--linea)}
+.lista-check{list-style:none;margin:18px 0 26px}
+.lista-check li{padding:8px 0;display:flex;gap:10px;color:var(--texto-suave)}
+.lista-check li::before{content:"✔";color:var(--amarillo);font-weight:900}
+
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px;counter-reset:paso}
+.paso{background:var(--card);border:1px solid var(--linea);border-radius:16px;padding:26px;position:relative}
+.paso::before{counter-increment:paso;content:counter(paso);position:absolute;top:-16px;left:20px;
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;
+  background:linear-gradient(135deg,var(--cielo),var(--naranja));color:#fff}
+.paso h3{margin:14px 0 6px;font-size:1.05rem}
+.paso p{color:var(--texto-suave);font-size:.93rem}
+.paso code{background:rgba(47,139,255,.15);color:var(--cielo);padding:2px 7px;border-radius:6px;font-size:.85rem}
+
+.descarga{background:linear-gradient(135deg,rgba(47,139,255,.18),rgba(255,138,0,.12));
+  border:1px solid var(--linea);border-radius:24px;text-align:center;padding:56px 8%}
+.descarga .precio{font-size:2.4rem;font-weight:900;color:var(--amarillo);margin:10px 0 4px}
+.requisitos{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0;color:var(--texto-suave);font-size:.92rem}
+.requisitos span{background:rgba(255,255,255,.06);border:1px solid var(--linea);padding:8px 16px;border-radius:50px}
+
+.faq-item{background:var(--card);border:1px solid var(--linea);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.faq-pregunta{width:100%;text-align:left;background:none;border:none;color:var(--texto);
+  font-size:1rem;font-weight:700;padding:18px 22px;cursor:pointer;display:flex;justify-content:space-between;gap:12px}
+.faq-pregunta .flecha{transition:.3s;color:var(--amarillo)}
+.faq-item.abierto .flecha{transform:rotate(180deg)}
+.faq-respuesta{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--texto-suave)}
+.faq-item.abierto .faq-respuesta{max-height:300px}
+.faq-respuesta p{padding:0 22px 18px}
+
+footer{background:#04091c;border-top:1px solid var(--linea);padding:44px 6% 26px;text-align:center}
+footer .contactos{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+footer .contactos a{background:rgba(255,255,255,.06);border:1px solid var(--linea);
+  padding:10px 20px;border-radius:50px;transition:.2s;font-size:.95rem}
+footer .contactos a:hover{border-color:var(--amarillo);color:var(--amarillo)}
+footer .creditos{color:var(--texto-suave);font-size:.9rem;margin-top:14px}
+footer .creditos strong{color:var(--amarillo)}
+
+.wa-float{position:fixed;bottom:22px;right:22px;z-index:200;width:58px;height:58px;border-radius:50%;
+  background:#25d366;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 10px 26px rgba(37,211,102,.45);transition:.25s}
+.wa-float:hover{transform:scale(1.12)}
+
+.reveal{opacity:0;transform:translateY(28px);transition:all .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero,.split{grid-template-columns:1fr}
+  .split.invertido .split-img{order:-1}
+  .menu{position:fixed;top:62px;right:-100%;flex-direction:column;background:#081130;
+    width:70%;height:100vh;padding:34px;gap:22px;transition:.3s;border-left:1px solid var(--linea)}
+  .menu.abierto{right:0}
+  .hamburguesa{display:block}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🚀</div>
+    <span><span class="nexo">Nexo</span> Marketing Suite</span>
+  </div>
+  <button class="hamburguesa" id="btnMenu">☰</button>
+  <div class="menu" id="menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#funciones">Funciones</a>
+    <a href="#ia">Motor IA</a>
+    <a href="#como-funciona">Cómo usar</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#descargas">Descargar</a>
+  </div>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="reveal">
+    <span class="badge">⚡ 100% GRATIS · FUNCIONA SIN INTERNET</span>
+    <h1>¿Una idea? <span class="resaltar">¡Conviértela en una campaña completa!</span></h1>
+    <p>Nexo Marketing Suite es una app que se ejecuta en tu PC y transforma una sola idea en toda tu campaña de marketing: estrategia, guiones, emails, redes, landing page, anuncios y calendario. Con IA gratis o plantillas locales.</p>
+    <div class="hero-acciones">
+      <a class="btn btn-primario" href="#descargas">⬇ Descargar gratis</a>
+      <a class="btn btn-secundario" href="#como-funciona">Ver cómo funciona</a>
+    </div>
+  </div>
+  <div class="hero-img reveal">
+    <img src="imagen-1.jpg" alt="Nexo Marketing Suite: de tu idea a una campaña lista en segundos">
+  </div>
+</section>
+
+<section id="funciones">
+  <h2 class="reveal">Todo tu marketing <span class="resaltar">en un solo lugar</span></h2>
+  <p class="sub reveal">Crea, organiza y potencia tu negocio con módulos diseñados para cada etapa de tu campaña.</p>
+  <div class="split">
+    <div class="reveal">
+      <ul class="lista-check">
+        <li><strong>Panel y campaña:</strong> escribe tu idea y genera toda la campaña de una vez.</li>
+        <li><strong>Módulos:</strong> guiones, hooks virales, redes, emails, landing, anuncios, ventas por WhatsApp y artículos SEO.</li>
+        <li><strong>Biblioteca:</strong> historial de todo lo generado, con búsqueda, copiar y descarga.</li>
+        <li><strong>Mi marca:</strong> tu nombre, público, tono y oferta aplicados a cada pieza.</li>
+        <li><strong>Exporta fácil:</strong> copia al portapapeles o descarga en <code>.md</code> y tu landing en <code>.html</code> lista para publicar.</li>
+      </ul>
+      <a class="btn btn-primario" href="#descargas">✨ Probar ahora</a>
+    </div>
+    <div class="hero-img reveal">
+      <img src="imagen-2.jpg" alt="Módulos de Nexo Marketing Suite: videos, redes, emails, landing, estrategia, anuncios, ventas y SEO">
+    </div>
+  </div>
+</section>
+
+<section id="ia">
+  <h2 class="reveal">IA automática <span class="resaltar">o plantillas locales:</span> ¡tú eliges!</h2>
+  <div class="split invertido">
+    <div class="hero-img reveal">
+      <img src="imagen-3.jpg" alt="Nexo Marketing Suite funciona con FreeLLMAPI, Ollama, OmniRoute, OpenRouter o plantillas locales sin Internet">
+    </div>
+    <div class="reveal">
+      <ul class="lista-check">
+        <li>Compatible con <strong>FreeLLMAPI, Ollama, OmniRoute, OpenRouter y NVIDIA NIM</strong> (se detectan solos).</li>
+        <li>Modo <strong>plantillas locales</strong>: genera sin IA y sin Internet. Funciona siempre.</li>
+        <li>Si un motor falla o tarda, la app <strong>pasa al siguiente automáticamente</strong>.</li>
+        <li>Tus claves y datos se guardan <strong>solo en tu PC</strong>. Privacidad total.</li>
+      </ul>
+      <a class="btn btn-primario" href="#descargas">Empieza a crear</a>
+    </div>
+  </div>
+</section>
+
+<section id="como-funciona">
+  <h2 class="reveal">Tu primera campaña <span class="resaltar">en 4 pasos</span></h2>
+  <p class="sub reveal">Sin instalar nada complicado y sin conocimientos técnicos.</p>
+  <div class="grid">
+    <div class="paso reveal"><h3>Instala Node.js</h3><p>Descarga Node.js 18 o superior desde <strong>nodejs.org</strong> y pulsa siguiente hasta terminar.</p></div>
+    <div class="paso reveal"><h3>Abre la app</h3><p>Entra a la carpeta <code>MarketingSuite-Pro</code> y haz doble clic en <code>iniciar.bat</code>. El navegador se abre solo.</p></div>
+    <div class="paso reveal"><h3>Escribe tu idea</h3><p>En <strong>Panel y campaña</strong> describe tu producto o servicio y marca las piezas que quieres generar.</p></div>
+    <div class="paso reveal"><h3>Genera y exporta</h3><p>Pulsa ✨ Generar campaña completa, copia todo o descarga los archivos listos para publicar.</p></div>
+  </div>
+</section>
+
+<section id="descargas">
+  <div class="descarga reveal">
+    <h2>Descarga <span class="resaltar">Nexo Marketing Suite</span></h2>
+    <div class="precio">GRATIS</div>
+    <p class="sub" style="margin-bottom:10px">Todo se ejecuta en tu PC. Tus ideas, claves y piezas se guardan solo en tu equipo.</p>
+    <div class="requisitos">
+      <span>🖥️ Windows</span><span>⚙️ Node.js 18+</span><span>🌐 Sin configuración</span><span>🔒 Privacidad total</span>
+    </div>
+    <a class="btn btn-primario" style="font-size:1.15rem;padding:18px 40px"
+       href="https://mega.nz/file/T4BFzQaY#UY2IeA4V3tHhuDOW09l65EeTxeZpRlhjKXy2XrPzRo8"
+       target="_blank" rel="noopener">⬇ Descargar desde MEGA</a>
+    <p style="margin-top:18px;color:var(--texto-suave);font-size:.9rem">
+      ¿Problemas con la descarga o la instalación? Escríbeme directamente:
+      <a href="https://wa.me/5355081288" style="color:#25d366;font-weight:700">WhatsApp</a> ·
+      <a href="mailto:corderorauly@gmail.com" style="color:var(--cielo);font-weight:700">Correo</a>
+    </p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="reveal">Preguntas <span class="resaltar">frecuentes</span></h2>
+  <p class="sub reveal">Solución rápida a lo que más consultan los usuarios.</p>
+  <div style="max-width:820px;margin:0 auto">
+    <div class="faq-item reveal"><button class="faq-pregunta">¿Necesito Internet para usar la app? <span class="flecha">▼</span></button>
+      <div class="faq-respuesta"><p>No. Con el modo <strong>Plantillas locales</strong> funciona sin Internet y sin motor de IA. Si tienes un motor (FreeLLMAPI, Ollama, etc.), obtendrás resultados aún mejores.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-pregunta">¿La app es realmente gratis? <span class="flecha">▼</span></button>
+      <div class="faq-respuesta"><p>Sí. La app es gratuita y funciona con motores de IA gratis. NVIDIA u OpenRouter son opcionales solo si quieres usarlos.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-pregunta">¿La app no abre, qué hago? <span class="flecha">▼</span></button>
+      <div class="faq-respuesta"><p>Comprueba que Node.js esté instalado: abre una terminal y escribe <code>node -v</code>. Si da error, instálalo desde nodejs.org.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-pregunta">¿Dónde se guardan mis datos y claves? <span class="flecha">▼</span></button>
+      <div class="faq-respuesta"><p>La app corre en tu PC en <code>127.0.0.1</code>. Las claves se guardan solo en <code>datos/config.json</code> y tus ideas se envían únicamente al motor de IA que tú elijas.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-pregunta">¿El puerto 8790 está ocupado? <span class="flecha">▼</span></button>
+      <div class="faq-respuesta"><p>La app usa automáticamente el siguiente puerto libre. Mira la ventana negra (consola) para ver la dirección correcta.</p></div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo" style="justify-content:center;margin-bottom:8px">
+    <div class="logo-icon">🚀</div>
+    <span><span class="nexo">Nexo</span> Marketing Suite</span>
+  </div>
+  <p style="color:var(--texto-suave)">Tu marketing, más fácil, más rápido.</p>
+  <div class="contactos">
+    <a href="https://wa.me/5355081288">📱 WhatsApp: +53 55081288</a>
+    <a href="mailto:corderorauly@gmail.com">✉️ corderorauly@gmail.com</a>
+  </div>
+  <p class="creditos">© 2026 — Diseñado, desarrollado y mantenido por <strong>Raúl Cordero García</strong>.<br>Todos los derechos reservados.</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/5355081288?text=Hola%20Ra%C3%BAl%2C%20quiero%20informaci%C3%B3n%20sobre%20Nexo%20Marketing%20Suite"
+   target="_blank" rel="noopener" title="Escríbeme por WhatsApp">💬</a>
+
+<script>
+const btnMenu=document.getElementById('btnMenu'),menu=document.getElementById('menu');
+btnMenu.addEventListener('click',()=>menu.classList.toggle('abierto'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('abierto')));
+
+document.querySelectorAll('.faq-pregunta').forEach(b=>{
+  b.addEventListener('click',()=>b.parentElement.classList.toggle('abierto'));
+});
+
+const obs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
